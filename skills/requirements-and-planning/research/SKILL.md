@@ -1,11 +1,11 @@
 ---
 name: research
-description: Investigate a question against high-trust primary sources and capture the findings as a cited Markdown file under the configured agent root. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.
+description: "Investigate a question against high-trust primary sources and capture the findings as a cited Markdown file under the configured agent root. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent."
 ---
 
 # Research
 
-Spin up a **background agent** to do the reading so the main session can keep working.
+Spin up a **background agent** with a fresh context window to do the reading so the main session can keep working.
 
 ## Task
 
@@ -31,8 +31,8 @@ Use this structure:
 
 ## Findings
 
-- <Claim> — <source link or repo path>
-- <Claim> — <source link or repo path>
+- <Claim>; <source link or repo path>
+- <Claim>; <source link or repo path>
 
 ## Sources Checked
 
