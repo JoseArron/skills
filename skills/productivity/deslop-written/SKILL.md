@@ -1,107 +1,42 @@
 ---
 name: deslop-written
-description: "Rules and worked examples for stripping AI tells out of prose: em dashes, intensifiers, hollow claims, filler phrases, weasel words, dramatic headings, template-shaped sections, fabricated attributions. Run it as the last pass over any prose before handing it back, whether a report, a doc, a ticket body, a comment, or a message. Pairs with plain-english, which is the positive style to write toward."
+description: "Revise prose to remove mechanical tells and vague filler. Run as the final pass on docs, PR descriptions, specs, reports, or messages; pairs with plain-english."
 ---
 
-# No AI Slop
+# Revise prose
 
-The full rule list lives in [`AI-WRITING.md`](AI-WRITING.md) (rules 1 through 24), alongside the banned word, phrase, and punctuation lists. This skill turns the rules that have worked examples into actionable guidance: each shows a WRONG version (the slop) and a RIGHT version (the fix). The pattern behind every fix is the same: replace the vague claim with a specific, checkable fact.
+Final revision pass for human-facing text. Draft with `plain-english` for voice, tense, and clarity, then run this pass to remove mechanical tells and vague phrasing.
 
-This is the negative half of the job. It says what to strip. `plain-english` says what to write instead: second person, active voice, present tense, timeless wording, key point first. Write with that one, then run this pass over the result.
+## 1. Run the mechanical check
 
-## Rule 1: No emdashes
+Run the bundled checker before editing by hand to catch lexical and rhythm tells deterministically without loading word lists into context:
 
-The character is banned. Use a semicolon, a period, a comma, or restructure.
+```bash
+python <skill-dir>/scripts/check_prose.py <file>
+```
 
-- WRONG: "The policy -- which affected millions -- was later reversed."
-- RIGHT: "The policy affected millions of devices. The company reversed it in December 2017."
+Pipe short drafts with `--stdin`, or pass `--json` for structured output. The script prints exact `file:line:col` flags for em dashes, exclamation marks, high-confidence filler clichés, formulaic contrast patterns, repeated paragraph openers, and uniform paragraph length, while skipping fenced code, inline code, URLs, and direct quotes. Fix every reported error and inspect any rhythm warning.
 
-## Rule 4: No intensifiers
+## 2. Apply five editorial moves
 
-"Significantly", "dramatically", "extremely" and their kin are placeholders for evidence. Replace the word with the number it was standing in for.
+After clearing the script flags, revise the prose sentence by sentence:
 
-- WRONG: "The pricing was significantly higher than the cost of the part."
-- RIGHT: "They charged $1,200 for a repair that needed a $5 chip."
+1. **Replace qualifiers with facts.** Trade intensity adjectives and hedges for a measured number, date, mechanism, or named artifact. Cut any clause that carries no evidence.
+2. **Open every paragraph on its claim.** Start directly on the fact, decision, or outcome the paragraph carries. Delete throat-clearing openers and narrating transitions.
+3. **Name concrete differences.** When contrasting two items, state the exact part, version, date, or mechanism that separates them. Replace vague contrasts with the underlying cause.
+4. **Vary rhythm to match weight.** Give complex points room and keep minor points brief. Vary sentence length, paragraph size, and how adjacent sections open so layout follows content.
+5. **Name headings after contents.** Write plain, sentence-case headings that tell the reader what the section contains.
 
-## Rule 5: No hollow statements
+Omit research-process chatter about dead-end searches. Keep explicit scope and verification limits whenever the deliverable requires them (such as `research`, `pr`, or review gates).
 
-A sentence that asserts importance without a detail says nothing. End every claim on a concrete fact.
+## 3. Use fresh eyes on high-stakes prose
 
-- WRONG: "This practice has had a significant impact on people."
-- RIGHT: "The company replaced 11 million batteries in 2018, against the 1 to 2 million it had expected."
+For PR bodies, specs, team docs, and client reports, revise across a fresh context boundary. Dispatch a fresh-eyes subagent whose input contains only the draft, the `check_prose.py` output, and the `deslop-written` and `plain-english` skills.
 
-## Rule 7: No structural slop (repetitive layouts)
+## Completion criteria
 
-Three sections built from the same template read as machine output, even when each fact is true. Vary paragraph count, sentence rhythm, and how each section opens.
+Re-run `python <skill-dir>/scripts/check_prose.py` on the finished text. The pass is complete when:
 
-- WRONG (three sections, identical shape):
-  ```
-  In [year], [party] did [thing]. This affected [number] people. [Party] responded by [action].
-  In [year], [party] did [thing]. This affected [number] people. [Party] responded by [action].
-  In [year], [party] did [thing]. This affected [number] people. [Party] responded by [action].
-  ```
-- RIGHT (vary the shape):
-  ```
-  Section one: a detailed narrative with timeline and context across two paragraphs.
-  Section two: a two-sentence summary, because the event is thinly documented.
-  Section three: opens with the party's stated justification, then the contradicting evidence.
-  ```
-
-## Rule 11: No filler phrases
-
-"In today's world", "It's important to note", "When it comes to" add length, not meaning. Open on the fact.
-
-- WRONG: "In today's world, planned obsolescence affects many devices."
-- RIGHT: "Apple, Samsung, and Google have each faced lawsuits alleging planned obsolescence."
-
-## Rule 13: Write like a researcher, not a copywriter
-
-If a sentence could sit on any advocacy or marketing site without changing a word, it is generic. Anchor it to something checkable.
-
-- WRONG: "People deserve the right to repair their own devices."
-- RIGHT: "The FTC voted 5-0 in July 2021 to step up enforcement against illegal repair restrictions."
-
-## Rule 15: No weasel words
-
-"May potentially", "can help to", "might be able to" hedge a claim into meaninglessness. Either the thing happens or it does not. Say which.
-
-- WRONG: "Serialization may potentially prevent independent repair."
-- RIGHT: "Replacing an iPhone 15 camera module without the manufacturer's calibration software disables optical image stabilization."
-
-## Rule 16: No dramatic headings
-
-A heading names what the section holds. It does not tease, dramatize, or abstract.
-
-- WRONG: "The Hidden Cost of Planned Obsolescence"
-- RIGHT: "Economic impact of shortened product lifespans"
-
-## Rule 19: No fabricated attributions
-
-Never put a position in a named person's mouth from inference. State only what they actually did or said, with the real source.
-
-- WRONG: "Senator Smith has argued that the right to repair is essential."
-- RIGHT: "Senator Smith co-sponsored the Fair Repair Act in January 2024."
-
-## Root-cause differentiation
-
-When you contrast two things, name the concrete difference that separates them. Do not assert that one is exempt, newer, better, or unaffected without saying what specifically makes it so.
-
-- WRONG: "2020+ Leaf models are unaffected and use the MyNISSAN app instead."
-- RIGHT: "2020+ Leaf models shipped with 4G/LTE telematics units connected to a newer cloud platform, replacing the 2G/3G units in earlier models. Those vehicles use the MyNISSAN app, which talks to a different backend."
-
-Whenever you say A differs from B, name the part, the version, the date, the mechanism, or the supply-chain change that makes the difference real. If you do not have that detail, do not imply the difference exists.
-
-## Self-check before returning text
-
-Run this pass on every piece of prose before you hand it back. The full banned lists are in `./AI-WRITING.md`; check against them directly.
-
-1. Search for the emdash character. Remove every one (Rule 1).
-2. Scan for banned verbs (delve, leverage, utilize, foster, bolster, underscore, unveil, streamline) and replace with plain equivalents.
-3. Scan for banned adjectives and intensifiers (robust, comprehensive, pivotal, seamless, significantly, extremely, truly) and cut or replace.
-4. Scan for banned transitions and openers (Furthermore, Moreover, That being said, In today's world, It's worth noting that).
-5. Check every number: is it real and attributable? If not, cut it (Rule 2).
-6. Check every sentence ends on a concrete detail, not an assertion of importance (Rule 5).
-7. Check headings: does each name the content rather than tease it (Rule 16)?
-8. Check for repeated points and repeated section shapes (Rules 6, 7).
-9. Count hedging markers per paragraph. More than three is a red flag.
-10. Read it aloud. If a phrase would sound unnatural to a colleague, rewrite it.
+- `check_prose.py` exits `0` with zero errors, and you address or justify any rhythm warning.
+- Every surviving claim ends on a concrete fact, mechanism, or named source.
+- Every heading describes its section content directly.
