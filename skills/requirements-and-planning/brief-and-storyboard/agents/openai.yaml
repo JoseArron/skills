@@ -1,0 +1,5 @@
+interface:
+  display_name: "Brief and Storyboard"
+  short_description: "Write a team brief with a reference storyboard"
+policy:
+  allow_implicit_invocation: true
