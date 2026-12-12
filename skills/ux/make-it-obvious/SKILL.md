@@ -1,11 +1,6 @@
 ---
 name: make-it-obvious
-description: >
-  Make a screen self-evident — understood at a glance, no thinking required:
-  clear visual hierarchy, scannable layout, conventional patterns, obvious
-  clickability, ruthless word economy. Use when a screen feels confusing or
-  cluttered, when simplifying copy or layout, reducing cognitive load, or asking
-  "is this clear?"
+description: "Make a screen self-evident at a glance: clear hierarchy, scannable layout, familiar conventions, obvious clickability, and ruthless word economy. Use to simplify confusing UI."
 ---
 
 # Make It Obvious

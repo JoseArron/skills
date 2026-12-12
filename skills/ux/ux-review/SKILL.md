@@ -1,10 +1,6 @@
 ---
 name: ux-review
-description: >
-  Evaluate a built screen or flow against UX heuristics and report what to fix —
-  each finding with a severity and a concrete fix. Use to review or audit a UI's
-  usability, before shipping a flow, or to turn "this feels off" into specific,
-  rankable problems. The UX counterpart to /code-review.
+description: "Audit a built screen or flow against 11 UX heuristics, returning severity-ranked findings with concrete fixes. Use before shipping a flow or when a UI feels off."
 ---
 
 # UX Review

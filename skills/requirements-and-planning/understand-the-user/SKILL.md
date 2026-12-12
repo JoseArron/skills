@@ -1,12 +1,6 @@
 ---
 name: understand-the-user
-description: >
-  Build and maintain a grounded picture of the project's users before designing
-  solutions — personas, jobs-to-be-done, as-is/to-be workflows, and the
-  assumptions under them, each tagged evidence or assumption. Use when kicking
-  off a project or feature, before a spec or user stories, when the team is
-  guessing what users "want," or when another skill needs the user's goals or
-  mental model.
+description: "Build a grounded USER-BRIEF before designing screens: personas, jobs-to-be-done, as-is/to-be workflows, and assumptions tagged [E] or [A]. Use at kickoff or before a spec."
 ---
 
 # Understand the User

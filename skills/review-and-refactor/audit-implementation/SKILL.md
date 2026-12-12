@@ -1,6 +1,6 @@
 ---
 name: audit-implementation
-description: Audit a feature implementation across four axes — label-truth (controls do exactly what their label says), fetch & query shape (every query is justified, deduplicated, and consistent with siblings), stack-native idiom (use what the stack already gives you), and misused tools (tools used against their grain — DB views as a "speed-up", effects for derived state). Use when implementing a feature, opening a PR, or asked to "verify this is justified", "does this button do what it says", "are we using X right", "is this query needed". Escalates big architectural calls to an ADR.
+description: "Audit a feature across four axes: label-truth, fetch & query shape, stack-native idiom, and misused tools. Use when reviewing controls, queries, or stack fit."
 ---
 
 # Audit Implementation

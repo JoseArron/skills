@@ -1,11 +1,6 @@
 ---
 name: ux-flows
-description: >
-  Design and implement app screens and user flows with calm, user-first UX —
-  obvious CTAs, feedback at the point of action, thumb-zone layout, and
-  domain-modularized components. Use when the user asks to build or polish
-  UI/UX, design a user flow, make a screen "feel" right, or mentions
-  effortless/calm design, confirmations, error states, or empty states.
+description: "Design app screens and user flows around the user's journey: obvious CTAs, local feedback, consequence-matched friction, and clear error/empty states. Use when building or polishing flows."
 ---
 
 # UX Flows
@@ -19,7 +14,7 @@ Before building, answer for each state of the flow:
 1. **What did the user just do?** The screen must acknowledge it instantly.
 2. **What do they want to know right now?** Show exactly that — nothing else.
 3. **What will they most likely do next?** Make that the one obvious CTA and lead them into it.
-4. **Where are they looking / where is their thumb?** Feedback appears where they look; primary actions sit in the bottom bar or a bottom sheet (thumb zone). Never bury the next step at the top.
+4. **Where are they looking (and on mobile, where is their thumb)?** Feedback appears where they look. On mobile, place primary actions in the bottom bar or a bottom sheet (thumb zone) rather than buried at the top; on desktop web, place primary actions at the natural endpoint of the task's scan path.
 
 If a component's purpose is an action, the CTA must be unmissable. If its purpose is information, remove every label the content already implies (no "Truck" eyebrow above a plate number).
 
@@ -30,9 +25,9 @@ Questions 1–3 close the **Gulf of Execution** ("how do I do this?"); question 
 The user's context stays in one place; the consequence of an action shows up right there.
 
 - State changes animate in place (status color/progress on the same card), paired with haptics on mobile.
-- Confirmations and results come up from the bottom (bottom sheet on mobile, inline/toast on web) — never navigate away to confirm.
+- Confirmations and results stay local (bottom sheet on mobile, inline or toast on desktop web) — never navigate away to confirm.
 - After creating something: highlight the new item in the list. After deleting: themed toast with **Undo** — the most likely next wish.
-- Celebrate completions (Duolingo-style): one springy check moment at the _end_ of a journey. Don't celebrate intermediate steps — that's noise.
+- Confirm completions once: one clear end-of-journey confirmation scaled to the app's tone. Skip celebration on intermediate steps — that is noise.
 
 ## Action weight
 
@@ -69,10 +64,10 @@ Organize by domain, not by widget type. One common layout (adapt to your framewo
 ## Checklist before done
 
 - [ ] Each flow state answers the four lens questions.
-- [ ] One primary CTA per screen state, in the thumb zone.
+- [ ] One primary CTA per screen state, placed for effortless reach (thumb zone on mobile, natural scan endpoint on desktop).
 - [ ] No redundant labels; content speaks for itself.
 - [ ] Friction matches consequence (direct / confirm / checkbox).
 - [ ] Errors are human, local, and lead to recovery.
-- [ ] End-of-journey state celebrates, then offers a clean reset.
+- [ ] End-of-journey state confirms completion cleanly and offers a next step or reset.
 
 Once the screens exist, audit them against the heuristics with `/ux-review`.

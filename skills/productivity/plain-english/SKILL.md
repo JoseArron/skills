@@ -1,6 +1,6 @@
 ---
 name: plain-english
-description: "Plain English house style for prose a person reads: second person, active voice, present tense, timeless wording (no currently, now, new), condition before instruction, key point first, jargon written around or defined once, no anthropomorphism, no claim you cannot check. Distilled from the Google developer documentation style guide. Use when writing or editing a code comment, docstring, ticket body, PR or commit description, README, doc, or any prose a colleague reads; when text reads stiff, vague, or hedged; or when asked to make writing clearer."
+description: "Plain English house style for human-facing prose: second person, active voice, present tense, timeless wording, key point first. Use for comments, commits, tickets, PRs, and docs."
 ---
 
 # Plain English
@@ -90,7 +90,7 @@ Three fixes, in order of preference:
 3. **Define it once, in parentheses, on first use.** *The standby is warm (already running, taking
    no traffic).*
 
-Use the project's own words first. Whatever `CONTEXT.md` under the configured agent root calls a
+Use the project's own words first. Whatever `GLOSSARY.md` under the configured agent root calls a
 thing is what you call it. Do not invent a synonym for it.
 
 ## 7. No anthropomorphism
@@ -146,8 +146,7 @@ Every rule above, applied to the text before you hand it back. Then, in order:
    key points are buried.
 4. Every superlative, every *ensure* and *guarantee*: back it with a number or cut it.
 5. Every term a new joiner would not know: written around, replaced, or defined once.
-6. Read it aloud. Any sentence you would not say to a colleague gets rewritten.
-7. Run `deslop-written` last, to strip what this pass does not cover.
+6. Run `deslop-written` last, to strip what this pass does not cover.
 
 ## Source
 

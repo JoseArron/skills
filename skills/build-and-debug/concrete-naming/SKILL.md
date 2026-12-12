@@ -1,6 +1,6 @@
 ---
 name: concrete-naming
-description: Naming and comment conventions that keep code readable without a change log baked into it — subject-first names for data (itemsCharged not chargedItems), verb-first names for actions (validateChargeOnInvoice not check), full domain terms instead of abbreviations or metaphors (PaymentTransactionLogService not PaymentJournalService), and comments that describe current behavior or business rules only — never git history, rename rationale, process notes, or which tool wrote the code. Use when naming a new type, class, method, or variable, when renaming something for clarity, when reviewing or writing code comments, when a teammate's edit reveals a naming pattern worth generalizing across a file, or when asked to "clean up naming," "make this read better," "why comment it that way," or "these names feel inconsistent."
+description: "Naming and comment conventions: subject-first data names, verb-first actions, full domain terms, and present-tense comments. Use when naming, renaming, or writing or reviewing comments."
 ---
 
 # Concrete Naming
@@ -103,16 +103,6 @@ that story, permanently, without rotting.
 Once you have decided a comment earns its place, `plain-english` covers how to word it: present
 tense, active voice, and the timeless rule that makes a history comment a style violation and not
 just a maintenance one.
-
-## Why this is worth the extra few seconds
-
-A qualifier-first name and a subject-first name cost the same number of
-characters. The difference only shows up when someone is scanning a file or
-autocompleting: `StockMovement*` clusters together, `LoadedX` / `XPopulated`
-/ `PendingX` doesn't cluster with anything. A history-comment costs nothing
-to write and everything to maintain — it's accurate for exactly as long as
-nobody touches the code again, then it silently starts lying. A comment about
-a business rule stays true as long as the rule does.
 
 ## Self-check
 

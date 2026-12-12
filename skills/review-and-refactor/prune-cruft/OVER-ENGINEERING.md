@@ -21,8 +21,7 @@ Abstractions, options, and optimizations added for futures that did not arrive.
 ## Heuristics
 
 - **Rule of three.** Don't extract until three concrete callers exist (not two — two can still diverge or be merged).
-- **Deletion test.** If deleting the abstraction concentrates complexity, it earned its keep. If it just relocates complexity, it was indirection.
-- **One adapter is a hypothetical seam. Two is real.** (See [`improve-codebase-architecture`](../improve-codebase-architecture/SKILL.md).)
+- **Deletion test and adapter threshold.** See [`codebase-design`](../../build-and-debug/codebase-design/SKILL.md) for the deletion test and the "one adapter is a hypothetical seam, two is real" principle.
 - **YAGNI on options.** Add a knob only when a real caller needs it differently.
 - **Profile, don't guess.** Optimization without a measurement is decoration.
 

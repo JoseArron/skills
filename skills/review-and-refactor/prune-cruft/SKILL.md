@@ -1,6 +1,6 @@
 ---
 name: prune-cruft
-description: Surface and remove code that does not earn its keep — unnecessary memoization or caching, redundant type checks and casts, dead or unused code, over-engineered abstractions, and premature/unmeasured optimizations — in any language or framework. Use when the user wants to simplify a file or codebase, audit for cruft, cut needless memoization (useMemo/useCallback/React.memo, computed, lru_cache, hand-rolled caches), find dead code, drop redundant type guards, or asks "is this over-engineered" / "is this premature optimization".
+description: "Surface and remove unearned code: needless memoization, redundant type checks, dead code, and over-engineered abstractions. Use when simplifying code or auditing cruft."
 ---
 
 # Prune Cruft
@@ -12,7 +12,7 @@ Cut code that does not earn its keep. Default is the simplest code that solves t
 - **Cruft** — code present without a current reason: unused, redundant, defensive past the point of need, or optimized for a non-problem.
 - **Earned its keep** — has a real, current caller; a measured perf win; or a documented invariant. Hypothetical futures do not count.
 - **Load-bearing** — removing it breaks something a real caller depends on today.
-- **Deletion test** — imagine deleting it; if complexity vanishes it was a pass-through, if complexity reappears across callers it earned its keep.
+- **Deletion test** — see [`codebase-design`](../../build-and-debug/codebase-design/SKILL.md) for the deletion test used to distinguish pass-throughs from earned abstractions.
 
 ## Categories
 

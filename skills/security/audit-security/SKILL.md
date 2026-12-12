@@ -1,6 +1,6 @@
 ---
 name: audit-security
-description: Audit code for security vulnerabilities across six trust boundaries — access control (IDOR, privilege escalation, mass assignment), auth & sessions (passwords, JWT, CSRF), injection (SQL, XXE, path traversal), XSS & output encoding, untrusted URLs & uploads (SSRF, open redirect, file upload), and data exposure (secrets, PII, leaky errors). Use when hardening or reviewing a feature, before shipping anything that handles untrusted input, auth, or sensitive data, or when asked to "scan for vulnerabilities", "is this secure", "check for IDOR/XSS/SQLi/SSRF", "security review". Defaults to fail-closed, least-privilege, server-side checks.
+description: "Audit code across six trust boundaries: access control, auth & sessions, injection, XSS, untrusted URLs & uploads, and data exposure. Use before shipping or on security review."
 ---
 
 # Audit Security
