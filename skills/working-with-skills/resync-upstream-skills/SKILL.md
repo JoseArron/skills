@@ -1,6 +1,7 @@
 ---
 name: resync-upstream-skills
 description: Resync a selectively derived skills repository with its recorded upstream sources. Use when the user wants to pull upstream skill releases, reconcile renamed or changed skills, refresh third-party attribution, or audit whether local adaptations have drifted.
+disable-model-invocation: true
 ---
 
 # Resync Upstream Skills

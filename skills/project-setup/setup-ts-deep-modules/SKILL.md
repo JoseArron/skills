@@ -1,6 +1,7 @@
 ---
 name: setup-ts-deep-modules
 description: "Wire dependency-cruiser into a TypeScript repo so each package is a deep module with private subfolders behind root entry points."
+disable-model-invocation: true
 ---
 
 # Setup TS Deep Modules

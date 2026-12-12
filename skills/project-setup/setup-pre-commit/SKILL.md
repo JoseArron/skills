@@ -1,6 +1,7 @@
 ---
 name: setup-pre-commit
 description: "Set up Husky pre-commit hooks with lint-staged (using the repo's formatter/linter), typecheck, and tests."
+disable-model-invocation: true
 ---
 
 # Setup Pre-Commit Hooks

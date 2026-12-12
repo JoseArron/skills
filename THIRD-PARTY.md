@@ -56,8 +56,9 @@ Synced from the recorded v1.3.1 baseline (`24fe0ef`) to v1.3.2 (`d1478fc`), plus
   configurable. This repository update changes skill conventions, not files in
   other project checkouts.
 - Skill dependencies load through the harness's mechanism, with direct entrypoint
-  reads when it has no Skill tool. Every skill here allows model invocation: upstream
-  `disable-model-invocation` flags are dropped so several skills named in one message all run.
+  reads when it has no Skill tool. Skills allow model invocation by default, so several skills named in one message all run.
+  One-time setup skills and voice skills stay slash-only. Upstream
+  `disable-model-invocation` flags are dropped on the rest.
 - The local Markdown tracker documents implementation claims and completion with
   integrated commits and acceptance evidence for `implement-spec`.
 

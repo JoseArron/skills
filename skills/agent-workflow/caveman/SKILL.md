@@ -1,6 +1,7 @@
 ---
 name: caveman
 description: >
+disable-model-invocation: true
   Ultra-compressed communication mode. Cuts token usage ~75% by dropping
   filler, articles, and pleasantries while keeping full technical accuracy.
   Use when user says "caveman mode", "talk like caveman", "use caveman",
