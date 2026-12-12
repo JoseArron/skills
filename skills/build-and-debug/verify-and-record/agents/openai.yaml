@@ -1,0 +1,5 @@
+interface:
+  display_name: "Verify and Record"
+  short_description: "Record mental-model diffs and E2E walkthroughs"
+policy:
+  allow_implicit_invocation: true
