@@ -1,10 +1,13 @@
 ---
 name: implement
-description: "Implement a piece of work based on a spec or set of tickets."
-disable-model-invocation: true
+description: "Implement a single ticket or scoped change on the current branch. Use implement-spec for multi-ticket specs with parallel worktrees."
 ---
 
-Implement the work described by the user in the spec or tickets.
+Before applying another skill below, load it through the Skill tool when available; otherwise read its `SKILL.md`. A skill name alone does not load its instructions.
+
+Implement the single ticket or scoped change described by the user. For a multi-ticket spec that benefits from parallel worktrees and serialized integration, use `implement-spec` instead.
+
+If the user passes a ticket reference, fetch it (and its spec, if any) from the issue tracker and state its title before starting. If the reference is ambiguous, ask.
 
 Use /tdd where possible, at pre-agreed seams.
 
@@ -19,4 +22,4 @@ Keep these separate from /code-review. /prune-cruft removes unearned complexity,
 
 Once done, use /code-review to review the work.
 
-Commit your work to the current branch.
+Commit your work to the current branch (and any review fixes on top) only when the repository rules or the user authorize commits.
