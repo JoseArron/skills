@@ -55,6 +55,7 @@ Use the harness's available image-generation skill or tool for producing or edit
 - `pr` writes a concise reviewable PR description. `retro` reviews the session and proposes environment improvements.
 - `handoff` packages sources and decisions when work travels to another agent, workspace, or colleague.
 - `to-questionnaire` gathers answers from another person; `wizard` packages setup steps only the human can perform. `teach` supports continued learning, `wait-what` re-explains a confusing message, and `zoom-out` maps surrounding context.
+- `declutter-device` frees up and organizes storage on a computer, phone, or external drive.
 - `plain-english`, `deslop-written`, and `concrete-naming` govern prose and naming. `writing-for-agents` governs agent documents. `find-skills` discovers missing capabilities; `resync-upstream-skills` maintains derived skills.
 
 ## Handing work to another model

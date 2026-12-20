@@ -16,7 +16,7 @@ to pull the latest.
 Skills live at `skills/<category>/<name>/SKILL.md`. The categories:
 `requirements-and-planning`, `build-and-debug`, `review-and-refactor`,
 `security`, `ux`, `working-with-skills`, `agent-workflow`, `productivity`,
-`git-workflow`, `project-setup`, and `creative` are for organization only. They flatten to one
+`git-workflow`, `project-setup`, `devices`, and `creative` are for organization only. They flatten to one
 directory per skill name on install.
 
 ## Choose a workflow
